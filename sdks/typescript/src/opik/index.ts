@@ -11,10 +11,17 @@ export { generateId } from "@/utils/generateId";
 export { flushAll } from "@/utils/flushAll";
 export { disableLogger, logger, setLoggerLevel } from "@/utils/logger";
 
-export type { Span } from "@/tracer/Span";
-export type { Trace } from "@/tracer/Trace";
+import type { Span as SpanClass } from "@/tracer/Span";
+import type { Trace as TraceClass } from "@/tracer/Trace";
+import type { SpanType as SpanTypeValue } from "@/rest_api/api/types/SpanType";
+import type { AnnotationQueuePublicScope } from "@/rest_api/api/types/AnnotationQueuePublicScope";
+
+// Aliases instead of `export type { ... }`: tsup's bundled .d.ts turns a
+// type-only re-export of a class or const into a value export.
+export type Span = SpanClass;
+export type Trace = TraceClass;
 export type { ErrorInfo } from "@/rest_api/api/types/ErrorInfo";
-export type { SpanType } from "@/rest_api/api/types/SpanType";
+export type SpanType = SpanTypeValue;
 export { SpanType as OpikSpanType } from "@/rest_api/api/types/SpanType";
 export type { DatasetPublic } from "@/rest_api/api/types/DatasetPublic";
 export type { EnvironmentPublic as Environment } from "@/rest_api/api/types/EnvironmentPublic";
@@ -32,7 +39,7 @@ export { OpikQueryLanguage } from "@/query";
 export type { FilterExpression } from "@/query";
 
 export { TracesAnnotationQueue, ThreadsAnnotationQueue } from "@/annotation-queue";
-export type { AnnotationQueuePublicScope as AnnotationQueueScope } from "@/rest_api/api/types/AnnotationQueuePublicScope";
+export type AnnotationQueueScope = AnnotationQueuePublicScope;
 
 // Config exports
 export { agentConfigContext } from "@/agent-config";
